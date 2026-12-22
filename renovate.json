@@ -2,5 +2,39 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>damacus/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Automerge non-major dependency releases after checks pass",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true
+    },
+    {
+      "extends": [
+        "github>damacus/renovate-config:checkedAutomerge"
+      ],
+      "matchPackageNames": [
+        "*"
+      ]
+    },
+    {
+      "description": "Allow an extra day for date-only Ruby releases",
+      "matchDatasources": [
+        "ruby-version"
+      ],
+      "minimumReleaseAge": "72 hours"
+    },
+    {
+      "extends": [
+        "github>damacus/renovate-config:manualDigestUpdates"
+      ],
+      "matchUpdateTypes": [
+        "digest",
+        "pinDigest"
+      ]
+    }
   ]
 }
