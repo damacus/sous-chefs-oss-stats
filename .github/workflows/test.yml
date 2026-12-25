@@ -19,7 +19,7 @@ jobs:
           sudo apt-get -y install imagemagick libmagickwand-dev
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
           bundler-cache: true
       - name: Run tests
         run: bundle exec rspec
